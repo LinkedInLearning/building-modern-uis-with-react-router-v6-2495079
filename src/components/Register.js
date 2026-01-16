@@ -1,10 +1,14 @@
 import { useRef } from "react";
+import {useNavigate, userNavigate} from "react-router-dom"
 
 export default function Register() {
+  const navigate = useNavigate();
   const emailRef = useRef(null);
+  const nameRef = useRef(null);
 
   function handleSubmit(event) {
     event.preventDefault();
+    navigate("/confirmed", {state:{name: nameRef.current.value, email: emailRef.current.value}});
   }
 
   return (
@@ -19,6 +23,10 @@ export default function Register() {
         <label>
           Email:
           <input type="text" name="email" ref={emailRef} />
+        </label>
+        <label>
+          name:
+          <input type="text" name="name" ref={nameRef} />
         </label>
         <input type="submit" value="Submit" />
       </form>
